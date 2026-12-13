@@ -6,7 +6,7 @@ spring:
     gateway:
       httpclient:
         connect-timeout: 2000
-        response-timeout: 5s
+        response-timeout: 12s
   data:
     redis:
       host: localhost
@@ -56,38 +56,41 @@ rate-limit:
       requests: 300
       window: 1m
 
+
 resilience4j:
 
   timelimiter:
     instances:
-
       authService:
-        timeout-duration: 5s
-
+        timeout-duration: 10s
       userService:
-        timeout-duration: 5s
+        timeout-duration: 10s
+      catalogService:
+        timeout-duration: 10s
+      inventoryService:
+        timeout-duration: 10s
+      orderService:
+        timeout-duration: 10s
 
   circuitbreaker:
     instances:
+      authService: &defaultCircuitBreaker
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true
 
       userService:
-        sliding-window-type: COUNT_BASED
-        sliding-window-size: 10
-        minimum-number-of-calls: 5
-        failure-rate-threshold: 50
-        wait-duration-in-open-state: 10s
-        permitted-number-of-calls-in-half-open-state: 3
-        automatic-transition-from-open-to-half-open-enabled: true
-        record-exceptions:
-          - java.io.IOException
-          - java.util.concurrent.TimeoutException
-          - java.net.ConnectException
+        <<: *defaultCircuitBreaker
 
-      authService:
-        sliding-window-type: COUNT_BASED
-        sliding-window-size: 10
-        minimum-number-of-calls: 5
-        failure-rate-threshold: 50
-        wait-duration-in-open-state: 10s
-        permitted-number-of-calls-in-half-open-state: 3
-        automatic-transition-from-open-to-half-open-enabled: true
+      catalogService:
+        <<: *defaultCircuitBreaker
+
+      inventoryService:
+        <<: *defaultCircuitBreaker
+
+      orderService:
+        <<: *defaultCircuitBreaker

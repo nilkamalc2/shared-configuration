@@ -27,6 +27,8 @@ app:
   clients:
     catalog:
       base-url: http://catalog-service:8083
+    inventory:
+      base-url: http://inventory-service:8084
 
 eureka:
   instance:
