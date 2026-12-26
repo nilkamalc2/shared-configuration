@@ -10,7 +10,6 @@ jwt:
 
 security:
   gateway:
-    internal-secret: ${INTERNAL_AUTH_SECRET}
     allowed-internal-services:
       - inventory-service
   cookie:
