@@ -1,5 +1,5 @@
 jwt:
-  secret: wA8/HHCY5Z5rMrZti+JKBBUd5IpwzPmlqust57iJkls=
+  secret: ${JWT_SECRET}
   issuer: auth-service
   access-token-expiration: 900000 #(15 minutes in Java Duration)
   refresh-token-expiration: 604800000 #(7 days in Java Duration)
